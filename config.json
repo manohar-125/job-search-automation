@@ -1,0 +1,32 @@
+{
+  "candidate": {
+    "name": "Shyam Manohar",
+    "portfolio": "https://github.com/manohar-125/",
+    "projects": [
+      "brickX.ai — first employee handling system design, construction workflow modeling, and 30+ table PostgreSQL/Prisma schema",
+      "Timetable Scheduler — live full-stack web app (https://timetable-schedular-gv6c.onrender.com/)",
+      "Mobile expense & investment tracker (Expo, React Native, NestJS, Prisma, SQLite)",
+      "200+ LeetCode problems solved"
+    ],
+    "experience_years": { "min": 0, "max": 2 }
+  },
+  "preferences": {
+    "roles": ["Full Stack Developer", "Software Engineer", "Backend Developer"],
+    "must_have_any": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "NestJS", "Express"],
+    "nice_to_have": ["PostgreSQL", "Prisma", "Redis", "Docker"],
+    "exclude_keywords": ["Senior", "Staff", "Lead", "Principal", "Architect", "5+ years", "4+ years", "3+ years", "Unpaid"],
+    "locations": ["Hyderabad", "Secunderabad", "Remote", "India"],
+    "salary_expectation_inr": { "min_lpa": 6, "currency": "INR", "show_in_email": false },
+    "min_match_score": 70
+  },
+  "ats_boards": {
+    "greenhouse": [],
+    "lever": [],
+    "ashby": []
+  },
+  "outreach": {
+    "max_drafts_per_day": 8,
+    "follow_up_after_days": 4,
+    "tone": "concise, engineering-focused, no fluff, no generic buzzwords"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "job-search-automation",
+  "version": "1.0.0",
+  "description": "Zero-cost automated job search, AI scoring, recruiter discovery, and Google Sheets/Gmail Drafts pipeline",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "run": "tsx src/index.ts",
+    "dry-run": "tsx src/index.ts --dry-run",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
