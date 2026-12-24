@@ -12,11 +12,41 @@
   },
   "preferences": {
     "roles": ["Full Stack Developer", "Software Engineer", "Backend Developer"],
-    "must_have_any": ["JavaScript", "TypeScript", "React", "Next.js", "Node.js", "NestJS", "Express"],
+    "must_have_any": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "Express"
+    ],
     "nice_to_have": ["PostgreSQL", "Prisma", "Redis", "Docker"],
-    "exclude_keywords": ["Senior", "Staff", "Lead", "Principal", "Architect", "5+ years", "4+ years", "3+ years", "Unpaid"],
-    "locations": ["Hyderabad", "Secunderabad", "Remote", "India"],
-    "salary_expectation_inr": { "min_lpa": 6, "currency": "INR", "show_in_email": false },
+    "exclude_keywords": [
+      "Senior",
+      "Staff",
+      "Lead",
+      "Principal",
+      "Architect",
+      "5+ years",
+      "4+ years",
+      "3+ years",
+      "Unpaid"
+    ],
+    "locations": [
+      "Hyderabad",
+      "Secunderabad",
+      "Remote",
+      "India",
+      "Worldwide",
+      "Anywhere",
+      "Global"
+    ],
+    "salary_expectation_inr": {
+      "min_lpa": 6,
+      "currency": "INR",
+      "show_in_email": false
+    },
     "min_match_score": 70
   },
   "ats_boards": {
