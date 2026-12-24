@@ -1,6 +1,6 @@
 import type { Config, RawJob, ScoredJob } from "./types.js";
 
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const FETCH_TIMEOUT_MS = 25_000;
 
 interface ScoreResponseJson {
