@@ -11,6 +11,7 @@ interface ScoreResponseJson {
   matchedSkills: string[];
   missingSkills: string[];
   salaryDetected: string;
+  visaSponsorship: boolean;
   reason: string;
 }
 
@@ -119,8 +120,16 @@ function buildMockScoredJob(job: RawJob, config: Config): ScoredJob {
     (s) => !fullText.includes(s.toLowerCase())
   );
 
+  const sponsorKeywords = config.preferences.relocation_sponsorship?.keywords ?? [];
+  const visaSponsorship = sponsorKeywords.some((kw) =>
+    fullText.includes(kw.toLowerCase())
+  );
+
   // Heuristic mock score so dry-runs can still inspect ranking without GEMINI_API_KEY
-  const score = Math.min(95, 50 + matchedSkills.length * 10);
+  const score = Math.min(
+    95,
+    50 + matchedSkills.length * 10 + (visaSponsorship ? 5 : 0)
+  );
 
   return {
     ...job,
@@ -129,6 +138,7 @@ function buildMockScoredJob(job: RawJob, config: Config): ScoredJob {
     matchedSkills,
     missingSkills: missingSkills.slice(0, 5),
     salaryDetected: "Not listed",
+    visaSponsorship,
     reason:
       "[MOCK - GEMINI_API_KEY not set] Matched keywords locally for pipeline testing.",
     draftSubject: `[MOCK DRAFT] ${job.role} at ${job.company} — ${config.candidate.name}`,
@@ -151,6 +161,7 @@ Candidate profile:
 - Must-have (any): ${config.preferences.must_have_any.join(", ")}
 - Nice-to-have: ${config.preferences.nice_to_have.join(", ")}
 - Preferred locations: ${config.preferences.locations.join(", ")}
+- Location scoring bonus: Give bonus points (+5 to +10) if the role explicitly supports remote work from India/worldwide OR mentions visa sponsorship / relocation support.
 - Projects:
 ${config.candidate.projects.map((p) => `  * ${p}`).join("\n")}
 
@@ -169,6 +180,7 @@ Return ONLY valid JSON with this exact schema:
   "matchedSkills": ["skill1", "skill2"],
   "missingSkills": ["skill1", "skill2"],
   "salaryDetected": "<salary string if mentioned, otherwise 'Not listed'>",
+  "visaSponsorship": <true if visa sponsorship or relocation support is explicitly mentioned, otherwise false>,
   "reason": "<1 concise sentence explaining the fit score>"
 }`;
 
@@ -183,6 +195,7 @@ Return ONLY valid JSON with this exact schema:
       ? parsed.missingSkills.map(String)
       : [],
     salaryDetected: String(parsed.salaryDetected || "Not listed"),
+    visaSponsorship: Boolean(parsed.visaSponsorship),
     reason: String(parsed.reason || "No reason provided."),
   };
 }

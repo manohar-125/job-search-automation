@@ -44,6 +44,7 @@ function toJobPayload(
     `Score: ${job.score}/100`,
     `Source: ${job.source}`,
     `Salary: ${job.salaryDetected}`,
+    job.visaSponsorship ? "Visa sponsorship / relocation mentioned" : "",
     job.missingSkills.length > 0
       ? `Missing: ${job.missingSkills.join(", ")}`
       : "",
@@ -135,6 +136,14 @@ async function main(): Promise<void> {
   console.log(
     `[Filter] Kept: ${filtered.kept.length} (dropped exclude: ${filtered.droppedExclude}, location: ${filtered.droppedLocation}, skills: ${filtered.droppedSkills})`
   );
+
+  for (const [bucket, items] of Object.entries(filtered.samples)) {
+    if (items.length === 0) continue;
+    console.log(`[Filter] Sample dropped (${bucket}):`);
+    for (const s of items) {
+      console.log(`  - ${s.company} | ${s.role} (${s.location}) — ${s.reason}`);
+    }
+  }
 
   if (filtered.kept.length === 0) {
     console.log("[Summary] No new matching jobs found today. Done.");

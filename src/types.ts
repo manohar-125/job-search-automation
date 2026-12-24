@@ -8,12 +8,18 @@ export interface CandidateConfig {
   };
 }
 
+export interface RelocationSponsorshipConfig {
+  accept_onsite_with_sponsorship: boolean;
+  keywords: string[];
+}
+
 export interface PreferencesConfig {
   roles: string[];
   must_have_any: string[];
   nice_to_have: string[];
   exclude_keywords: string[];
   locations: string[];
+  relocation_sponsorship?: RelocationSponsorshipConfig;
   salary_expectation_inr: {
     min_lpa: number;
     currency: string;
@@ -67,6 +73,7 @@ export interface ScoredJob extends RawJob {
   matchedSkills: string[];
   missingSkills: string[];
   salaryDetected: string;
+  visaSponsorship: boolean;
   reason: string;
   draftSubject: string;
   draftBody: string;

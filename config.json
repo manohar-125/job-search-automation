@@ -41,14 +41,33 @@
       "Worldwide",
       "Anywhere",
       "Global",
-      "APAC"
+      "APAC",
+      "EMEA",
+      "Europe",
+      "UK",
+      "USA",
+      "Canada",
+      "Germany",
+      "Netherlands"
     ],
+    "relocation_sponsorship": {
+      "accept_onsite_with_sponsorship": true,
+      "keywords": [
+        "visa sponsorship",
+        "visa sponsor",
+        "relocation",
+        "relocate",
+        "blue card",
+        "work permit",
+        "sponsorship available"
+      ]
+    },
     "salary_expectation_inr": {
       "min_lpa": 6,
       "currency": "INR",
       "show_in_email": false
     },
-    "min_match_score": 60
+    "min_match_score": 55
   },
   "ats_boards": {
     "greenhouse": [],
