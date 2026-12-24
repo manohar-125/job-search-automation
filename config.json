@@ -40,14 +40,15 @@
       "India",
       "Worldwide",
       "Anywhere",
-      "Global"
+      "Global",
+      "APAC"
     ],
     "salary_expectation_inr": {
       "min_lpa": 6,
       "currency": "INR",
       "show_in_email": false
     },
-    "min_match_score": 70
+    "min_match_score": 60
   },
   "ats_boards": {
     "greenhouse": [],

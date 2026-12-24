@@ -171,6 +171,16 @@ export async function fetchSearchJobs(config: Config): Promise<RawJob[]> {
       allJobs.push(...jobs);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      if (
+        msg.includes(
+          "This project does not have the access to Custom Search JSON API"
+        )
+      ) {
+        console.log(
+          "[Search] Google Custom Search JSON API is unavailable for this project — skipping remaining CSE job queries."
+        );
+        return allJobs;
+      }
       console.warn(`[Search] ${entry.label}: failed (${msg})`);
     }
   }

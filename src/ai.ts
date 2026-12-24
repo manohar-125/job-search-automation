@@ -1,6 +1,8 @@
 import type { Config, RawJob, ScoredJob } from "./types.js";
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_GEMINI_MODEL = "gemini-2.0-flash";
+const RETRY_DELAYS_MS = [2_000, 5_000, 10_000];
 const FETCH_TIMEOUT_MS = 25_000;
 
 interface ScoreResponseJson {
@@ -37,7 +39,8 @@ async function callGeminiJson<T>(
   prompt: string,
   apiKey: string,
   model: string,
-  attempt = 1
+  attempt = 1,
+  allowFallback = true
 ): Promise<T> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
     model
@@ -56,11 +59,32 @@ async function callGeminiJson<T>(
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
   });
 
-  if (res.status === 429 && attempt <= 2) {
-    const delayMs = attempt * 3_000;
-    console.warn(`[AI] Rate limited (429), retrying in ${delayMs}ms...`);
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
-    return callGeminiJson<T>(prompt, apiKey, model, attempt + 1);
+  if (res.status === 429 || res.status === 503) {
+    if (attempt <= RETRY_DELAYS_MS.length) {
+      const delayMs = RETRY_DELAYS_MS[attempt - 1];
+      console.warn(
+        `[AI] Model "${model}" returned HTTP ${res.status} (attempt ${attempt}/${RETRY_DELAYS_MS.length}), retrying in ${delayMs / 1_000}s...`
+      );
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      return callGeminiJson<T>(prompt, apiKey, model, attempt + 1, allowFallback);
+    }
+
+    if (
+      res.status === 503 &&
+      allowFallback &&
+      model !== FALLBACK_GEMINI_MODEL
+    ) {
+      console.warn(
+        `[AI] Model "${model}" still returning HTTP 503 after ${RETRY_DELAYS_MS.length} retries — falling back to "${FALLBACK_GEMINI_MODEL}".`
+      );
+      return callGeminiJson<T>(
+        prompt,
+        apiKey,
+        FALLBACK_GEMINI_MODEL,
+        1,
+        false
+      );
+    }
   }
 
   if (!res.ok) {
